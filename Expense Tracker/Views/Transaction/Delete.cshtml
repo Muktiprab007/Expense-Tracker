@@ -1,0 +1,68 @@
+@model Expense_Tracker.Models.Transaction
+
+@{
+    ViewData["Title"] = "Delete Transaction";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-header-title">Delete Transaction</h1>
+        <div class="page-header-sub">This action cannot be undone</div>
+    </div>
+    <a asp-action="Index" class="btn-outline-custom">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div style="max-width: 480px;">
+    <div class="delete-card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+            <div style="width:40px; height:40px; border-radius:10px; background:rgba(248,113,113,0.15); display:flex; align-items:center; justify-content:center; color:var(--danger); font-size:1.1rem;">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <div>
+                <div style="font-weight:600; color:var(--text); font-size:0.95rem;">Confirm Deletion</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Are you sure you want to delete this transaction?</div>
+            </div>
+        </div>
+
+        <div style="background:var(--surface); border-radius:10px; padding:16px; margin-bottom:24px;">
+            <div class="detail-row" style="padding:10px 0;">
+                <div class="detail-label">Category</div>
+                <div class="detail-value" style="display:flex; align-items:center; gap:8px;">
+                    <span>@(Model.Category?.Icon ?? "💳")</span>
+                    <span style="font-weight:500;">@(Model.Category?.Title ?? "Unknown")</span>
+                </div>
+            </div>
+            <div class="detail-row" style="padding:10px 0;">
+                <div class="detail-label">Date</div>
+                <div class="detail-value">@Model.Date.ToString("dd MMMM yyyy")</div>
+            </div>
+            <div class="detail-row" style="padding:10px 0;">
+                <div class="detail-label">Amount</div>
+                <div class="detail-value" style="font-weight:600;">
+                    @if (Model.Category?.Type == "Expense")
+                    {
+                        <span style="color:var(--danger);">- Rp @Model.Amount.ToString("N0")</span>
+                    }
+                    else
+                    {
+                        <span style="color:var(--accent);">+ Rp @Model.Amount.ToString("N0")</span>
+                    }
+                </div>
+            </div>
+            <div class="detail-row" style="padding:10px 0; border-bottom:none;">
+                <div class="detail-label">Note</div>
+                <div class="detail-value">@(string.IsNullOrEmpty(Model.Note) ? "-" : Model.Note)</div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" style="display:flex; gap:10px;">
+            <input type="hidden" asp-for="TransactionId" />
+            <button type="submit" class="btn-danger-custom" style="padding:9px 20px; font-size:0.875rem;">
+                <i class="bi bi-trash"></i> Yes, Delete
+            </button>
+            <a asp-action="Index" class="btn-outline-custom">Cancel</a>
+        </form>
+    </div>
+</div>

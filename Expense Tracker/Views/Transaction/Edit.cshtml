@@ -1,0 +1,72 @@
+@model Expense_Tracker.Models.Transaction
+
+@{
+    ViewData["Title"] = "Edit Transaction";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-header-title">Edit Transaction</h1>
+        <div class="page-header-sub">Update transaction details</div>
+    </div>
+    <a asp-action="Index" class="btn-outline-custom">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div style="max-width: 480px;">
+    <div class="card-custom">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert-custom"></div>
+            <input type="hidden" asp-for="TransactionId" />
+
+            <div style="margin-bottom: 20px;">
+                <label class="form-label-custom">Date</label>
+                <input asp-for="Date" type="date" class="form-control-custom"
+                       value="@Model.Date.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="Date" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label class="form-label-custom">Category</label>
+                <select asp-for="CategoryId" class="form-control-custom">
+                    <option value="">-- Choose a Category --</option>
+                    @foreach (var cat in (dynamic)ViewBag.CategoryWithType)
+                    {
+                        <option value="@cat.CategoryId" data-type="@cat.Type">
+                            @cat.Icon @cat.Title (@cat.Type)
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label class="form-label-custom">Amount (Rp)</label>
+                <div style="position:relative;">
+                    <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.875rem;">Rp</span>
+                    <input asp-for="Amount" type="number" class="form-control-custom"
+                           style="padding-left: 40px;" placeholder="0" min="0" />
+                </div>
+                <span asp-validation-for="Amount" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="margin-bottom: 28px;">
+                <label class="form-label-custom">Note <span style="color:var(--text-muted); text-transform:none; letter-spacing:0;">(optional)</span></label>
+                <input asp-for="Note" class="form-control-custom" placeholder="e.g. Lunch with team" maxlength="75" />
+                <span asp-validation-for="Note" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-accent">
+                    <i class="bi bi-check-lg"></i> Save Changes
+                </button>
+                <a asp-action="Index" class="btn-outline-custom">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

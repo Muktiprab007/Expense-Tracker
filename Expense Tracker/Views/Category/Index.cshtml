@@ -1,0 +1,75 @@
+@model IEnumerable<Expense_Tracker.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-header-title">Categories</h1>
+        <div class="page-header-sub">Manage your income & expense categories</div>
+    </div>
+    <a asp-action="Create" class="btn-accent">
+        <i class="bi bi-plus-lg"></i> New Category
+    </a>
+</div>
+
+<div class="card-custom">
+    @if (!Model.Any())
+    {
+        <div style="text-align:center; padding: 48px 0; color: var(--text-muted);">
+            <i class="bi bi-tag" style="font-size:2.5rem; display:block; margin-bottom:12px; opacity:0.4;"></i>
+            <div style="font-size:0.9rem;">No categories yet. Create your first one!</div>
+            <a asp-action="Create" class="btn-accent" style="margin-top:20px; display:inline-flex;">
+                <i class="bi bi-plus-lg"></i> Create Category
+            </a>
+        </div>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th style="text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <span class="category-icon">@item.Icon</span>
+                        </td>
+                        <td style="font-weight:500;">@item.Title</td>
+                        <td>
+                            @if (item.Type == "Expense")
+                            {
+                                <span class="badge-expense"><i class="bi bi-arrow-down"></i> Expense</span>
+                            }
+                            else
+                            {
+                                <span class="badge-income"><i class="bi bi-arrow-up"></i> Income</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn-icon" title="Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn-icon" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn-icon danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

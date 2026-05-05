@@ -1,0 +1,65 @@
+@model Expense_Tracker.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-header-title">Edit Category</h1>
+        <div class="page-header-sub">Update category details</div>
+    </div>
+    <a asp-action="Index" class="btn-outline-custom">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div style="max-width: 480px;">
+    <div class="card-custom">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert-custom"></div>
+            <input type="hidden" asp-for="CategoryId" />
+
+            <div style="margin-bottom: 20px;">
+                <div class="form-label-custom">Type</div>
+                <div class="type-toggle">
+                    <input type="radio" id="radioleft" name="Type" value="Expense"
+                    @(Model.Type == "Income" ? "" : "checked") />
+                    <label for="radioleft"><i class="bi bi-arrow-down-circle"></i> Expense</label>
+                    <input type="radio" id="radiomiddle" name="Type" value="Income"
+                    @(Model.Type == "Income" ? "checked" : "") />
+                    <label for="radiomiddle"><i class="bi bi-arrow-up-circle"></i> Income</label>
+                </div>
+                <span asp-validation-for="Type" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label class="form-label-custom">Title</label>
+                <input asp-for="Title" class="form-control-custom" placeholder="e.g. Food & Dining" />
+                <span asp-validation-for="Title" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div style="margin-bottom: 28px;">
+                <label class="form-label-custom">Icon</label>
+                <input asp-for="Icon" class="form-control-custom" placeholder="e.g. 🍔 or 💰" />
+                <span asp-validation-for="Icon" class="text-danger" style="font-size:0.8rem;"></span>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">
+                    Paste an emoji to use as the category icon
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-accent">
+                    <i class="bi bi-check-lg"></i> Save Changes
+                </button>
+                <a asp-action="Index" class="btn-outline-custom">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

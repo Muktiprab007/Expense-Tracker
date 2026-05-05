@@ -1,0 +1,100 @@
+@model IEnumerable<Expense_Tracker.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-header-title">Transactions</h1>
+        <div class="page-header-sub">Track your income and expenses</div>
+    </div>
+    <a asp-action="Create" class="btn-accent">
+        <i class="bi bi-plus-lg"></i> New Transaction
+    </a>
+</div>
+
+<div class="card-custom">
+    @if (!Model.Any())
+    {
+        <div style="text-align:center; padding: 48px 0; color: var(--text-muted);">
+            <i class="bi bi-arrow-left-right" style="font-size:2.5rem; display:block; margin-bottom:12px; opacity:0.4;"></i>
+            <div style="font-size:0.9rem;">No transactions yet. Add your first one!</div>
+            <a asp-action="Create" class="btn-accent" style="margin-top:20px; display:inline-flex;">
+                <i class="bi bi-plus-lg"></i> Add Transaction
+            </a>
+        </div>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Note</th>
+                    <th style="text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <span class="category-icon">@(item.Category?.Icon ?? "💳")</span>
+                                <div>
+                                    <div style="font-weight:500; font-size:0.875rem;">@(item.Category?.Title ?? "Unknown")</div>
+                                    @if (item.Category?.Type == "Expense")
+                                    {
+                                        <span class="badge-expense" style="font-size:0.65rem;">Expense</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-income" style="font-size:0.65rem;">Income</span>
+                                    }
+                                </div>
+                            </div>
+                        </td>
+                        <td style="color:var(--text-muted); font-size:0.85rem;">
+                            @item.Date.ToString("dd MMM yyyy")
+                        </td>
+                        <td>
+                            @if (item.Category?.Type == "Expense")
+                            {
+                                <span style="color:var(--danger); font-weight:600;">
+                                    - Rp @item.Amount.ToString("N0")
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="color:var(--accent); font-weight:600;">
+                                    + Rp @item.Amount.ToString("N0")
+                                </span>
+                            }
+                        </td>
+                        <td style="color:var(--text-muted); font-size:0.85rem; max-width:180px;">
+                            <span style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                @(string.IsNullOrEmpty(item.Note) ? "-" : item.Note)
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-btns" style="justify-content:flex-end;">
+                                <a asp-action="Details" asp-route-id="@item.TransactionId" class="btn-icon" title="Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.TransactionId" class="btn-icon" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.TransactionId" class="btn-icon danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
