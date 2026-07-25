@@ -9,25 +9,47 @@
         <h1 class="page-header-title">Transactions</h1>
         <div class="page-header-sub">Track your income and expenses</div>
     </div>
-    <a asp-action="Create" class="btn-accent">
-        <i class="bi bi-plus-lg"></i> New Transaction
-    </a>
+    <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-outline-ink" onclick="exportTransactionsCsv()">
+            <i class="bi bi-download"></i> Export CSV
+        </button>
+        <a asp-action="Create" class="btn-primary-ink">
+            <i class="bi bi-plus-lg"></i> New Transaction
+        </a>
+    </div>
 </div>
 
-<div class="card-custom">
+<div class="ledger-card">
     @if (!Model.Any())
     {
-        <div style="text-align:center; padding: 48px 0; color: var(--text-muted);">
-            <i class="bi bi-arrow-left-right" style="font-size:2.5rem; display:block; margin-bottom:12px; opacity:0.4;"></i>
+        <div class="empty-state">
+            <i class="bi bi-arrow-left-right"></i>
             <div style="font-size:0.9rem;">No transactions yet. Add your first one!</div>
-            <a asp-action="Create" class="btn-accent" style="margin-top:20px; display:inline-flex;">
+            <a asp-action="Create" class="btn-primary-ink" style="margin-top:20px; display:inline-flex;">
                 <i class="bi bi-plus-lg"></i> Add Transaction
             </a>
         </div>
     }
     else
     {
-        <table class="table-custom">
+        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+            <input id="txnSearch" class="field-input" style="max-width:240px;"
+                   placeholder="Search notes or category..." onkeyup="filterTransactions()" />
+            <select id="txnTypeFilter" class="field-input" style="max-width:160px;" onchange="filterTransactions()">
+                <option value="">All types</option>
+                <option value="Expense">Expense only</option>
+                <option value="Income">Income only</option>
+            </select>
+            <select id="txnCategoryFilter" class="field-input" style="max-width:200px;" onchange="filterTransactions()">
+                <option value="">All categories</option>
+                @foreach (var cat in Model.Where(m => m.Category != null).Select(m => m.Category!.Title).Distinct().OrderBy(t => t))
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+        </div>
+
+        <table class="ledger-table" id="txnTable">
             <thead>
                 <tr>
                     <th>Category</th>
@@ -40,47 +62,51 @@
             <tbody>
                 @foreach (var item in Model)
                 {
-                    <tr>
+                    <tr data-note="@((item.Note ?? "").ToLower())"
+                        data-category="@(item.Category?.Title ?? "Unknown")"
+                        data-type="@(item.Category?.Type ?? "")"
+                        data-date="@item.Date.ToString("yyyy-MM-dd")"
+                        data-amount="@item.Amount">
                         <td>
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <span class="category-icon">@(item.Category?.Icon ?? "💳")</span>
+                                <span class="icon-tile">@(item.Category?.Icon ?? "💳")</span>
                                 <div>
                                     <div style="font-weight:500; font-size:0.875rem;">@(item.Category?.Title ?? "Unknown")</div>
                                     @if (item.Category?.Type == "Expense")
                                     {
-                                        <span class="badge-expense" style="font-size:0.65rem;">Expense</span>
+                                        <span class="stamp stamp-debit" style="font-size:0.6rem;">Expense</span>
                                     }
                                     else
                                     {
-                                        <span class="badge-income" style="font-size:0.65rem;">Income</span>
+                                        <span class="stamp stamp-credit" style="font-size:0.6rem;">Income</span>
                                     }
                                 </div>
                             </div>
                         </td>
-                        <td style="color:var(--text-muted); font-size:0.85rem;">
+                        <td class="mono" style="color:var(--ink-soft); font-size:0.82rem;">
                             @item.Date.ToString("dd MMM yyyy")
                         </td>
-                        <td>
+                        <td class="amount-mono">
                             @if (item.Category?.Type == "Expense")
                             {
-                                <span style="color:var(--danger); font-weight:600;">
+                                <span style="color:var(--debit);">
                                     - Rp @item.Amount.ToString("N0")
                                 </span>
                             }
                             else
                             {
-                                <span style="color:var(--accent); font-weight:600;">
+                                <span style="color:var(--credit);">
                                     + Rp @item.Amount.ToString("N0")
                                 </span>
                             }
                         </td>
-                        <td style="color:var(--text-muted); font-size:0.85rem; max-width:180px;">
+                        <td style="color:var(--ink-soft); font-size:0.85rem; max-width:180px;">
                             <span style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                                 @(string.IsNullOrEmpty(item.Note) ? "-" : item.Note)
                             </span>
                         </td>
                         <td>
-                            <div class="action-btns" style="justify-content:flex-end;">
+                            <div class="row-actions" style="justify-content:flex-end;">
                                 <a asp-action="Details" asp-route-id="@item.TransactionId" class="btn-icon" title="Details">
                                     <i class="bi bi-eye"></i>
                                 </a>
@@ -96,5 +122,53 @@
                 }
             </tbody>
         </table>
+        <div id="txnNoResults" class="empty-state" style="display:none; padding:32px 0;">
+            <i class="bi bi-search"></i>
+            <div style="font-size:0.9rem;">No transactions match your filters.</div>
+        </div>
     }
 </div>
+
+@section Scripts {
+    <script>
+        function filterTransactions() {
+            const q = document.getElementById('txnSearch').value.toLowerCase();
+            const type = document.getElementById('txnTypeFilter').value;
+            const category = document.getElementById('txnCategoryFilter').value;
+            const rows = document.querySelectorAll('#txnTable tbody tr');
+            let visible = 0;
+
+            rows.forEach(row => {
+                const matchesText = row.dataset.note.includes(q) || row.dataset.category.toLowerCase().includes(q);
+                const matchesType = !type || row.dataset.type === type;
+                const matchesCategory = !category || row.dataset.category === category;
+                const show = matchesText && matchesType && matchesCategory;
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            document.getElementById('txnNoResults').style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        function exportTransactionsCsv() {
+            const rows = document.querySelectorAll('#txnTable tbody tr');
+            let csv = 'Category,Type,Date,Amount,Note\n';
+
+            rows.forEach(row => {
+                if (row.style.display === 'none') return;
+                const category = row.dataset.category.replace(/"/g, '""');
+                const type = row.dataset.type;
+                const date = row.dataset.date;
+                const amount = row.dataset.amount;
+                const note = (row.querySelector('td:nth-child(4) span')?.textContent.trim() || '').replace(/"/g, '""');
+                csv += `"${category}","${type}","${date}","${amount}","${note}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+        }
+    </script>
+}

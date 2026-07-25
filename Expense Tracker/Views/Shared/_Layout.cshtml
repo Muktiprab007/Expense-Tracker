@@ -3,24 +3,28 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Expense Tracker</title>
+    <title>@ViewData["Title"] - Ledger</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
             :root {
-                --bg: #0d0f14;
-                --surface: #13161d;
-                --surface2: #1a1e28;
-                --border: rgba(255,255,255,0.07);
-                --accent: #6ee7b7;
-                --accent2: #f59e0b;
-                --danger: #f87171;
-                --text: #e2e8f0;
-                --text-muted: #64748b;
-                --sidebar-w: 240px;
+                --paper: #F1EBDD;
+                --paper-raised: #FAF6EC;
+                --paper-inset: #EAE2D0;
+                --ink: #26221B;
+                --ink-soft: #736A5A;
+                --rule: #D9CDB2;
+                --rule-strong: #C3B491;
+                --credit: #3A6B4B;
+                --credit-soft: rgba(58, 107, 75, 0.10);
+                --debit: #A13F2C;
+                --debit-soft: rgba(161, 63, 44, 0.09);
+                --brass: #A4762E;
+                --brass-soft: rgba(164, 118, 46, 0.12);
+                --sidebar-w: 244px;
             }
 
             * {
@@ -28,72 +32,97 @@
             }
 
             body {
-                font-family: 'DM Sans', sans-serif;
-                background: var(--bg);
-                color: var(--text);
+                font-family: 'IBM Plex Sans', sans-serif;
+                background: var(--paper);
+                color: var(--ink);
                 margin: 0;
                 min-height: 100vh;
+                background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+                background-size: 100% 42px;
+                background-attachment: local;
             }
 
-            /* SIDEBAR */
+            .mono {
+                font-family: 'IBM Plex Mono', monospace;
+            }
+
+            /* SIDEBAR — the ledger spine */
             .sidebar {
                 position: fixed;
                 top: 0;
                 left: 0;
                 width: var(--sidebar-w);
                 height: 100vh;
-                background: var(--surface);
-                border-right: 1px solid var(--border);
+                background: var(--paper-raised);
+                border-right: 1px solid var(--rule-strong);
                 display: flex;
                 flex-direction: column;
                 padding: 0;
                 z-index: 100;
             }
 
+                .sidebar::after {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    right: -1px;
+                    width: 6px;
+                    height: 100%;
+                    background: repeating-linear-gradient( to bottom, var(--rule-strong) 0 3px, transparent 3px 11px );
+                    opacity: 0.6;
+                }
+
             .sidebar-brand {
-                padding: 28px 24px 24px;
-                border-bottom: 1px solid var(--border);
+                padding: 30px 26px 22px;
+                border-bottom: 1px solid var(--rule);
             }
 
                 .sidebar-brand .brand-name {
-                    font-family: 'Syne', sans-serif;
-                    font-size: 1.2rem;
-                    font-weight: 800;
-                    color: var(--accent);
-                    letter-spacing: -0.5px;
+                    font-family: 'Fraunces', serif;
+                    font-size: 1.5rem;
+                    font-weight: 600;
+                    font-style: italic;
+                    color: var(--ink);
+                    letter-spacing: -0.3px;
                     text-decoration: none;
+                    display: block;
                 }
 
                 .sidebar-brand .brand-sub {
-                    font-size: 0.7rem;
-                    color: var(--text-muted);
-                    letter-spacing: 2px;
+                    font-family: 'IBM Plex Mono', monospace;
+                    font-size: 0.64rem;
+                    color: var(--brass);
+                    letter-spacing: 2.5px;
                     text-transform: uppercase;
-                    margin-top: 2px;
+                    margin-top: 5px;
+                    font-weight: 600;
                 }
 
             .sidebar-nav {
-                padding: 20px 12px;
+                padding: 22px 14px;
                 flex: 1;
             }
 
             .nav-section-label {
-                font-size: 0.65rem;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.62rem;
                 letter-spacing: 2px;
                 text-transform: uppercase;
-                color: var(--text-muted);
+                color: var(--ink-soft);
                 padding: 0 12px;
-                margin: 16px 0 8px;
+                margin: 18px 0 8px;
+                opacity: 0.75;
             }
 
             .sidebar-nav .nav-link {
                 display: flex;
                 align-items: center;
-                gap: 10px;
+                gap: 11px;
                 padding: 10px 12px;
-                border-radius: 8px;
-                color: var(--text-muted);
-                font-size: 0.875rem;
+                border-radius: 3px;
+                border-left: 3px solid transparent;
+                color: var(--ink-soft);
+                font-size: 0.885rem;
                 font-weight: 500;
                 transition: all 0.15s;
                 text-decoration: none;
@@ -102,18 +131,20 @@
 
                 .sidebar-nav .nav-link i {
                     font-size: 1rem;
-                    width: 20px;
+                    width: 18px;
                     text-align: center;
                 }
 
                 .sidebar-nav .nav-link:hover {
-                    background: var(--surface2);
-                    color: var(--text);
+                    background: var(--paper-inset);
+                    color: var(--ink);
                 }
 
                 .sidebar-nav .nav-link.active {
-                    background: rgba(110, 231, 183, 0.1);
-                    color: var(--accent);
+                    background: var(--brass-soft);
+                    border-left: 3px solid var(--brass);
+                    color: var(--brass);
+                    font-weight: 600;
                 }
 
             /* MAIN CONTENT */
@@ -125,9 +156,9 @@
             }
 
             .topbar {
-                background: var(--surface);
-                border-bottom: 1px solid var(--border);
-                padding: 16px 32px;
+                background: var(--paper-raised);
+                border-bottom: 1px solid var(--rule-strong);
+                padding: 18px 36px;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
@@ -137,190 +168,240 @@
             }
 
             .topbar-title {
-                font-family: 'Syne', sans-serif;
-                font-size: 1.1rem;
-                font-weight: 700;
-                color: var(--text);
+                font-family: 'Fraunces', serif;
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: var(--ink);
             }
 
             .topbar-date {
-                font-size: 0.8rem;
-                color: var(--text-muted);
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.75rem;
+                color: var(--ink-soft);
+                letter-spacing: 0.3px;
             }
 
             .page-body {
-                padding: 32px;
+                padding: 34px 36px 48px;
                 flex: 1;
             }
 
+            /* PAGE HEADER */
+            .page-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                margin-bottom: 26px;
+                padding-bottom: 16px;
+                border-bottom: 1px solid var(--rule-strong);
+            }
+
+            .page-header-title {
+                font-family: 'Fraunces', serif;
+                font-size: 1.75rem;
+                font-weight: 600;
+                color: var(--ink);
+                margin: 0;
+            }
+
+            .page-header-sub {
+                font-size: 0.82rem;
+                color: var(--ink-soft);
+                margin-top: 3px;
+            }
+
             /* CARDS */
-            .card-custom {
-                background: var(--surface);
-                border: 1px solid var(--border);
-                border-radius: 16px;
-                padding: 24px;
+            .ledger-card {
+                background: var(--paper-raised);
+                border: 1px solid var(--rule-strong);
+                border-radius: 6px;
+                padding: 26px;
+                box-shadow: 0 1px 0 rgba(38,34,27,0.03);
             }
 
             /* TABLE */
-            .table-custom {
+            .ledger-table {
                 width: 100%;
                 border-collapse: separate;
                 border-spacing: 0;
             }
 
-                .table-custom thead th {
-                    font-size: 0.7rem;
-                    letter-spacing: 1.5px;
+                .ledger-table thead th {
+                    font-family: 'IBM Plex Mono', monospace;
+                    font-size: 0.66rem;
+                    letter-spacing: 1.6px;
                     text-transform: uppercase;
-                    color: var(--text-muted);
-                    padding: 12px 16px;
-                    border-bottom: 1px solid var(--border);
-                    font-weight: 500;
+                    color: var(--ink-soft);
+                    padding: 0 16px 12px;
+                    border-bottom: 1.5px solid var(--rule-strong);
+                    font-weight: 600;
+                    text-align: left;
                 }
 
-                .table-custom tbody tr {
-                    transition: background 0.15s;
+                .ledger-table tbody tr {
+                    transition: background 0.12s;
                 }
 
-                    .table-custom tbody tr:hover {
-                        background: var(--surface2);
+                    .ledger-table tbody tr:hover {
+                        background: var(--paper-inset);
                     }
 
-                .table-custom tbody td {
-                    padding: 14px 16px;
-                    border-bottom: 1px solid var(--border);
+                .ledger-table tbody td {
+                    padding: 15px 16px;
+                    border-bottom: 1px dashed var(--rule-strong);
                     font-size: 0.875rem;
-                    color: var(--text);
+                    color: var(--ink);
                     vertical-align: middle;
                 }
 
-                .table-custom tbody tr:last-child td {
+                .ledger-table tbody tr:last-child td {
                     border-bottom: none;
                 }
 
-            /* BADGES */
-            .badge-expense {
-                background: rgba(248, 113, 113, 0.15);
-                color: var(--danger);
-                padding: 4px 10px;
-                border-radius: 20px;
-                font-size: 0.75rem;
-                font-weight: 500;
+            .amount-mono {
+                font-family: 'IBM Plex Mono', monospace;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
             }
 
-            .badge-income {
-                background: rgba(110, 231, 183, 0.15);
-                color: var(--accent);
-                padding: 4px 10px;
-                border-radius: 20px;
-                font-size: 0.75rem;
-                font-weight: 500;
+            /* STAMPS (replaces pill badges) */
+            .stamp {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 2px 9px;
+                border: 1.5px solid currentColor;
+                border-radius: 3px;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.65rem;
+                font-weight: 600;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                transform: rotate(-1.2deg);
+                background: transparent;
+            }
+
+            .stamp-debit {
+                color: var(--debit);
+            }
+
+            .stamp-credit {
+                color: var(--credit);
             }
 
             /* BUTTONS */
-            .btn-accent {
-                background: var(--accent);
-                color: #0d0f14;
-                border: none;
-                padding: 9px 20px;
-                border-radius: 8px;
-                font-size: 0.875rem;
+            .btn-primary-ink {
+                background: var(--ink);
+                color: var(--paper-raised);
+                border: 1px solid var(--ink);
+                padding: 10px 20px;
+                border-radius: 4px;
+                font-size: 0.85rem;
                 font-weight: 600;
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
-                transition: all 0.15s;
-                text-decoration: none;
-            }
-
-                .btn-accent:hover {
-                    background: #a7f3d0;
-                    color: #0d0f14;
-                    transform: translateY(-1px);
-                }
-
-            .btn-outline-custom {
-                background: transparent;
-                border: 1px solid var(--border);
-                color: var(--text-muted);
-                padding: 8px 16px;
-                border-radius: 8px;
-                font-size: 0.8rem;
-                font-weight: 500;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                transition: all 0.15s;
-                text-decoration: none;
-            }
-
-                .btn-outline-custom:hover {
-                    border-color: var(--text-muted);
-                    color: var(--text);
-                }
-
-            .btn-danger-custom {
-                background: rgba(248, 113, 113, 0.15);
-                border: 1px solid rgba(248, 113, 113, 0.3);
-                color: var(--danger);
-                padding: 8px 16px;
-                border-radius: 8px;
-                font-size: 0.8rem;
-                font-weight: 500;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
+                gap: 7px;
                 transition: all 0.15s;
                 text-decoration: none;
                 cursor: pointer;
             }
 
-                .btn-danger-custom:hover {
-                    background: rgba(248, 113, 113, 0.25);
-                    color: var(--danger);
+                .btn-primary-ink:hover {
+                    background: var(--brass);
+                    border-color: var(--brass);
+                    color: #FFF;
+                }
+
+            .btn-outline-ink {
+                background: transparent;
+                border: 1px solid var(--rule-strong);
+                color: var(--ink-soft);
+                padding: 9px 18px;
+                border-radius: 4px;
+                font-size: 0.82rem;
+                font-weight: 500;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                transition: all 0.15s;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+                .btn-outline-ink:hover {
+                    border-color: var(--ink);
+                    color: var(--ink);
+                }
+
+            .btn-danger-outline {
+                background: transparent;
+                border: 1px solid var(--debit);
+                color: var(--debit);
+                padding: 9px 18px;
+                border-radius: 4px;
+                font-size: 0.82rem;
+                font-weight: 500;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                transition: all 0.15s;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+                .btn-danger-outline:hover {
+                    background: var(--debit-soft);
                 }
 
             /* FORMS */
-            .form-label-custom {
-                font-size: 0.75rem;
+            .field-label {
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.68rem;
                 letter-spacing: 1px;
                 text-transform: uppercase;
-                color: var(--text-muted);
+                color: var(--ink-soft);
                 margin-bottom: 8px;
-                font-weight: 500;
+                font-weight: 600;
+                display: block;
             }
 
-            .form-control-custom {
-                background: var(--surface2);
-                border: 1px solid var(--border);
-                color: var(--text);
-                border-radius: 8px;
+            .field-input {
+                background: var(--paper-raised);
+                border: 1px solid var(--rule-strong);
+                color: var(--ink);
+                border-radius: 4px;
                 padding: 10px 14px;
                 font-size: 0.875rem;
                 width: 100%;
                 transition: border-color 0.15s;
-                font-family: 'DM Sans', sans-serif;
+                font-family: 'IBM Plex Sans', sans-serif;
             }
 
-                .form-control-custom:focus {
+                .field-input:focus {
                     outline: none;
-                    border-color: var(--accent);
-                    background: var(--surface2);
-                    box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.1);
-                    color: var(--text);
+                    border-color: var(--brass);
+                    box-shadow: 0 0 0 3px var(--brass-soft);
                 }
 
-                .form-control-custom::placeholder {
-                    color: var(--text-muted);
+                .field-input::placeholder {
+                    color: var(--ink-soft);
+                    opacity: 0.6;
                 }
+
+            select.field-input {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23736A5A' stroke-width='1.5' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 14px center;
+                padding-right: 36px;
+            }
 
             /* TYPE TOGGLE */
             .type-toggle {
                 display: flex;
-                background: var(--surface2);
-                border-radius: 10px;
-                padding: 4px;
-                gap: 4px;
+                border: 1px solid var(--rule-strong);
+                border-radius: 4px;
+                overflow: hidden;
             }
 
                 .type-toggle input[type="radio"] {
@@ -330,111 +411,95 @@
                 .type-toggle label {
                     flex: 1;
                     text-align: center;
-                    padding: 8px 16px;
-                    border-radius: 7px;
-                    font-size: 0.875rem;
+                    padding: 9px 16px;
+                    font-size: 0.85rem;
                     font-weight: 500;
-                    color: var(--text-muted);
+                    color: var(--ink-soft);
                     cursor: pointer;
-                    transition: all 0.2s;
+                    transition: all 0.15s;
+                    border-right: 1px solid var(--rule-strong);
                 }
 
-                .type-toggle input[type="radio"]#expense:checked + label,
-                .type-toggle input[type="radio"]#radioleft:checked + label {
-                    background: rgba(248, 113, 113, 0.2);
-                    color: var(--danger);
+                    .type-toggle label:last-of-type {
+                        border-right: none;
+                    }
+
+                .type-toggle input#radioleft:checked + label {
+                    background: var(--debit-soft);
+                    color: var(--debit);
+                    font-weight: 600;
                 }
 
-                .type-toggle input[type="radio"]#income:checked + label,
-                .type-toggle input[type="radio"]#radiomiddle:checked + label {
-                    background: rgba(110, 231, 183, 0.2);
-                    color: var(--accent);
+                .type-toggle input#radiomiddle:checked + label {
+                    background: var(--credit-soft);
+                    color: var(--credit);
+                    font-weight: 600;
                 }
 
-            /* PAGE HEADER */
-            .page-header {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 28px;
-            }
-
-            .page-header-title {
-                font-family: 'Syne', sans-serif;
-                font-size: 1.6rem;
-                font-weight: 700;
-                color: var(--text);
-                margin: 0;
-            }
-
-            .page-header-sub {
-                font-size: 0.8rem;
-                color: var(--text-muted);
-                margin-top: 2px;
-            }
-
-            /* ICON DISPLAY */
-            .category-icon {
-                width: 36px;
-                height: 36px;
-                border-radius: 8px;
-                background: var(--surface2);
+            /* ICON TILE */
+            .icon-tile {
+                width: 38px;
+                height: 38px;
+                border-radius: 5px;
+                background: var(--paper-inset);
+                border: 1px solid var(--rule);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 font-size: 1.1rem;
+                flex-shrink: 0;
             }
 
-            /* ACTION BUTTONS IN TABLE */
-            .action-btns {
+            /* ROW ACTIONS */
+            .row-actions {
                 display: flex;
                 gap: 6px;
             }
 
             .btn-icon {
-                width: 32px;
-                height: 32px;
-                border-radius: 7px;
-                border: 1px solid var(--border);
+                width: 30px;
+                height: 30px;
+                border-radius: 4px;
+                border: 1px solid var(--rule-strong);
                 background: transparent;
-                color: var(--text-muted);
+                color: var(--ink-soft);
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 0.85rem;
+                font-size: 0.8rem;
                 transition: all 0.15s;
                 text-decoration: none;
                 cursor: pointer;
             }
 
                 .btn-icon:hover {
-                    background: var(--surface2);
-                    color: var(--text);
-                    border-color: var(--text-muted);
+                    background: var(--paper-inset);
+                    color: var(--ink);
+                    border-color: var(--ink-soft);
                 }
 
                 .btn-icon.danger:hover {
-                    background: rgba(248,113,113,0.15);
-                    color: var(--danger);
-                    border-color: rgba(248,113,113,0.3);
+                    background: var(--debit-soft);
+                    color: var(--debit);
+                    border-color: var(--debit);
                 }
 
             /* ALERT */
-            .alert-custom {
-                background: rgba(248, 113, 113, 0.1);
-                border: 1px solid rgba(248, 113, 113, 0.2);
-                color: var(--danger);
-                border-radius: 8px;
+            .alert-box {
+                background: var(--debit-soft);
+                border: 1px solid var(--debit);
+                color: var(--debit);
+                border-radius: 4px;
                 padding: 12px 16px;
-                font-size: 0.875rem;
-                margin-bottom: 16px;
+                font-size: 0.85rem;
+                margin-bottom: 18px;
             }
 
             /* DETAIL LIST */
             .detail-row {
                 display: flex;
                 padding: 14px 0;
-                border-bottom: 1px solid var(--border);
+                border-bottom: 1px dashed var(--rule-strong);
             }
 
                 .detail-row:last-child {
@@ -443,35 +508,51 @@
 
             .detail-label {
                 width: 120px;
-                font-size: 0.75rem;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: 0.68rem;
                 text-transform: uppercase;
                 letter-spacing: 1px;
-                color: var(--text-muted);
-                font-weight: 500;
+                color: var(--ink-soft);
+                font-weight: 600;
                 padding-top: 2px;
+                flex-shrink: 0;
             }
 
             .detail-value {
                 flex: 1;
                 font-size: 0.9rem;
-                color: var(--text);
+                color: var(--ink);
             }
 
-            /* DELETE CONFIRM */
-            .delete-card {
-                background: rgba(248, 113, 113, 0.05);
-                border: 1px solid rgba(248, 113, 113, 0.15);
-                border-radius: 16px;
+            /* CONFIRM / DELETE */
+            .confirm-card {
+                background: var(--debit-soft);
+                border: 1px solid var(--debit);
+                border-radius: 6px;
                 padding: 28px;
             }
+
+            /* EMPTY STATE */
+            .empty-state {
+                text-align: center;
+                padding: 56px 0;
+                color: var(--ink-soft);
+            }
+
+                .empty-state i {
+                    font-size: 2.2rem;
+                    display: block;
+                    margin-bottom: 14px;
+                    opacity: 0.35;
+                }
     </style>
 </head>
 <body>
     <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="sidebar-brand">
-            <a asp-controller="Dashboard" asp-action="Index" class="brand-name">Expense</a>
-            <div class="brand-sub">Finance Manager</div>
+            <a asp-controller="Dashboard" asp-action="Index" class="brand-name">The Ledger</a>
+            <div class="brand-sub">Personal Finance Log</div>
         </div>
         <nav class="sidebar-nav">
             <div class="nav-section-label">Overview</div>
@@ -496,7 +577,7 @@
     <div class="main-content">
         <div class="topbar">
             <div class="topbar-title">@ViewData["Title"]</div>
-            <div class="topbar-date" id="topbar-date"></div>
+            <div class="topbar-date mono" id="topbar-date"></div>
         </div>
         <div class="page-body">
             @RenderBody()

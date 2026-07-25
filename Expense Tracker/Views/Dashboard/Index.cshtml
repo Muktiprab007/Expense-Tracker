@@ -16,69 +16,85 @@
 
 <style>
     .stat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
+        background: var(--paper-raised);
+        border: 1px solid var(--rule-strong);
+        border-top: 3px solid var(--rule-strong);
+        border-radius: 6px;
         padding: 22px 24px;
         display: flex;
         align-items: center;
         gap: 16px;
+        position: relative;
     }
 
+        .stat-card.credit {
+            border-top-color: var(--credit);
+        }
+
+        .stat-card.debit {
+            border-top-color: var(--debit);
+        }
+
+        .stat-card.brass {
+            border-top-color: var(--brass);
+        }
+
     .stat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.2rem;
+        font-size: 1.1rem;
         flex-shrink: 0;
+        border: 1px solid currentColor;
     }
 
     .stat-label {
-        font-size: 0.72rem;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
         text-transform: uppercase;
-        letter-spacing: 1.5px;
-        color: var(--text-muted);
-        font-weight: 500;
-        margin-bottom: 4px;
+        letter-spacing: 1.4px;
+        color: var(--ink-soft);
+        font-weight: 600;
+        margin-bottom: 5px;
     }
 
     .stat-value {
-        font-family: 'Syne', sans-serif;
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--text);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--ink);
         white-space: nowrap;
     }
 
     .chart-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
+        background: var(--paper-raised);
+        border: 1px solid var(--rule-strong);
+        border-radius: 6px;
         padding: 24px;
         height: 100%;
     }
 
     .chart-title {
-        font-family: 'Syne', sans-serif;
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: var(--text);
+        font-family: 'Fraunces', serif;
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--ink);
         margin-bottom: 4px;
     }
 
     .chart-subtitle {
         font-size: 0.75rem;
-        color: var(--text-muted);
+        color: var(--ink-soft);
         margin-bottom: 20px;
     }
 
     .recent-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
+        background: var(--paper-raised);
+        border: 1px solid var(--rule-strong);
+        border-radius: 6px;
         padding: 24px;
     }
 
@@ -86,72 +102,72 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
+        padding: 13px 0;
+        border-bottom: 1px dashed var(--rule-strong);
     }
 
-    .recent-row:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
+        .recent-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
-    .recent-row:first-child {
-        padding-top: 0;
-    }
+        .recent-row:first-child {
+            padding-top: 0;
+        }
 
     .grid-3 {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
     }
 
     .grid-2 {
         display: grid;
         grid-template-columns: 5fr 7fr;
         gap: 16px;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
     }
 </style>
 
 <!-- STAT CARDS -->
 <div class="grid-3">
-    <div class="stat-card">
-        <div class="stat-icon" style="background:rgba(110,231,183,0.12); color:var(--accent);">
+    <div class="stat-card credit">
+        <div class="stat-icon" style="color:var(--credit);">
             <i class="bi bi-arrow-up-circle-fill"></i>
         </div>
         <div>
             <div class="stat-label">Total Income</div>
-            <div class="stat-value" style="color:var(--accent);">
+            <div class="stat-value" style="color:var(--credit);">
                 Rp @totalIncome.ToString("N0")
             </div>
-            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Last 7 days</div>
+            <div style="font-size:0.72rem; color:var(--ink-soft); margin-top:2px;">Last 7 days</div>
         </div>
     </div>
 
-    <div class="stat-card">
-        <div class="stat-icon" style="background:rgba(248,113,113,0.12); color:var(--danger);">
+    <div class="stat-card debit">
+        <div class="stat-icon" style="color:var(--debit);">
             <i class="bi bi-arrow-down-circle-fill"></i>
         </div>
         <div>
             <div class="stat-label">Total Expense</div>
-            <div class="stat-value" style="color:var(--danger);">
+            <div class="stat-value" style="color:var(--debit);">
                 Rp @totalExpense.ToString("N0")
             </div>
-            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Last 7 days</div>
+            <div style="font-size:0.72rem; color:var(--ink-soft); margin-top:2px;">Last 7 days</div>
         </div>
     </div>
 
-    <div class="stat-card">
-        <div class="stat-icon" style="background:rgba(245,158,11,0.12); color:var(--accent2);">
+    <div class="stat-card brass">
+        <div class="stat-icon" style="color:var(--brass);">
             <i class="bi bi-wallet2"></i>
         </div>
         <div>
             <div class="stat-label">Balance</div>
-            <div class="stat-value" style="color:@(balance >= 0 ? "var(--accent)" : "var(--danger)");">
+            <div class="stat-value" style="color:@(balance >= 0 ? "var(--credit)" : "var(--debit)");">
                 @(balance >= 0 ? "+" : "")Rp @balance.ToString("N0")
             </div>
-            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Last 7 days</div>
+            <div style="font-size:0.72rem; color:var(--ink-soft); margin-top:2px;">Last 7 days</div>
         </div>
     </div>
 </div>
@@ -184,15 +200,15 @@
             <div class="chart-title">Recent Transactions</div>
             <div class="chart-subtitle" style="margin-bottom:0;">Last 5 transactions</div>
         </div>
-        <a asp-controller="Transaction" asp-action="Index" class="btn-outline-custom">
+        <a asp-controller="Transaction" asp-action="Index" class="btn-outline-ink">
             View All <i class="bi bi-arrow-right"></i>
         </a>
     </div>
 
     @if (!recentTransactions.Any())
     {
-        <div style="text-align:center; padding:32px 0; color:var(--text-muted); font-size:0.875rem;">
-            <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:10px; opacity:0.4;"></i>
+        <div class="empty-state" style="padding:32px 0;">
+            <i class="bi bi-inbox"></i>
             No transactions yet.
         </div>
     }
@@ -202,26 +218,26 @@
         {
             <div class="recent-row">
                 <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="width:40px; height:40px; border-radius:10px; background:var(--surface2); display:flex; align-items:center; justify-content:center; font-size:1.1rem;">
+                    <span class="icon-tile" style="width:40px; height:40px; font-size:1.1rem;">
                         @(t.Category?.Icon ?? "💳")
-                    </div>
+                    </span>
                     <div>
                         <div style="font-weight:500; font-size:0.875rem;">@(t.Category?.Title ?? "Unknown")</div>
-                        <div style="font-size:0.75rem; color:var(--text-muted);">@t.Date.ToString("dd MMM yyyy")</div>
+                        <div style="font-size:0.75rem; color:var(--ink-soft);">@t.Date.ToString("dd MMM yyyy")</div>
                     </div>
                 </div>
                 <div style="text-align:right;">
                     @if (t.Category?.Type == "Expense")
                     {
-                        <div style="font-weight:600; color:var(--danger);">- Rp @t.Amount.ToString("N0")</div>
+                        <div class="mono" style="font-weight:600; color:var(--debit);">- Rp @t.Amount.ToString("N0")</div>
                     }
                     else
                     {
-                        <div style="font-weight:600; color:var(--accent);">+ Rp @t.Amount.ToString("N0")</div>
+                        <div class="mono" style="font-weight:600; color:var(--credit);">+ Rp @t.Amount.ToString("N0")</div>
                     }
                     @if (!string.IsNullOrEmpty(t.Note))
                     {
-                        <div style="font-size:0.72rem; color:var(--text-muted);">@t.Note</div>
+                        <div style="font-size:0.72rem; color:var(--ink-soft);">@t.Note</div>
                     }
                 </div>
             </div>
@@ -230,129 +246,130 @@
 </div>
 
 @section Scripts {
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-    const palette = [
-        '#6ee7b7','#f87171','#f59e0b','#60a5fa','#c084fc',
-        '#fb923c','#34d399','#e879f9','#38bdf8','#a3e635'
-    ];
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Ledger-toned palette: brick red, forest green, brass, olive, clay, slate
+        const palette = [
+        '#A13F2C', '#3A6B4B', '#A4762E', '#6B7A4F', '#B5651D', '#5C6B73', '#8E5A3A', '#7A6A9C'
+        ];
 
-    // DONUT CHART
-    const donutLabels = @Html.Raw(donutLabels);
-    const donutData = @Html.Raw(donutData);
+        // DONUT CHART
+        const donutLabels = @Html.Raw(donutLabels);
+        const donutData = @Html.Raw(donutData);
 
-    if (donutData.length > 0) {
+        if (donutData.length > 0) {
         new Chart(document.getElementById('donutChart'), {
-            type: 'doughnut',
-            data: {
-                labels: donutLabels,
-                datasets: [{
-                    data: donutData,
-                    backgroundColor: palette.slice(0, donutData.length),
-                    borderWidth: 0,
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                cutout: '68%',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            color: '#94a3b8',
-                            font: { size: 11, family: 'DM Sans' },
-                            boxWidth: 10,
-                            padding: 12
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: ctx => ` Rp ${ctx.parsed.toLocaleString('id-ID')}`
-                        }
-                    }
-                }
-            }
-        });
-    } else {
-        document.getElementById('donutChart').parentElement.innerHTML =
-            '<div style="text-align:center; color:#64748b; font-size:0.85rem; padding-top:80px;">No expense data</div>';
-    }
-
-    // SPLINE CHART
-    const splineLabels = @Html.Raw(splineLabels);
-    const incomeData = @Html.Raw(incomeData);
-    const expenseData = @Html.Raw(expenseData);
-
-    new Chart(document.getElementById('splineChart'), {
-        type: 'line',
+        type: 'doughnut',
         data: {
-            labels: splineLabels,
-            datasets: [
-                {
-                    label: 'Income',
-                    data: incomeData,
-                    borderColor: '#6ee7b7',
-                    backgroundColor: 'rgba(110,231,183,0.08)',
-                    tension: 0.4,
-                    fill: true,
-                    pointBackgroundColor: '#6ee7b7',
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    borderWidth: 2
-                },
-                {
-                    label: 'Expense',
-                    data: expenseData,
-                    borderColor: '#f87171',
-                    backgroundColor: 'rgba(248,113,113,0.08)',
-                    tension: 0.4,
-                    fill: true,
-                    pointBackgroundColor: '#f87171',
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    borderWidth: 2
-                }
-            ]
+        labels: donutLabels,
+        datasets: [{
+        data: donutData,
+        backgroundColor: palette.slice(0, donutData.length),
+        borderWidth: 2,
+        borderColor: '#FAF6EC',
+        hoverOffset: 6
+        }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-                legend: {
-                    position: 'top',
-                    align: 'end',
-                    labels: {
-                        color: '#94a3b8',
-                        font: { size: 11, family: 'DM Sans' },
-                        boxWidth: 10,
-                        padding: 16
-                    }
-                },
-                tooltip: {
-                    callbacks: {
-                        label: ctx => ` ${ctx.dataset.label}: Rp ${ctx.parsed.y.toLocaleString('id-ID')}`
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: { color: 'rgba(255,255,255,0.04)' },
-                    ticks: { color: '#64748b', font: { size: 11 } }
-                },
-                y: {
-                    grid: { color: 'rgba(255,255,255,0.04)' },
-                    ticks: {
-                        color: '#64748b',
-                        font: { size: 11 },
-                        callback: val => 'Rp ' + val.toLocaleString('id-ID')
-                    },
-                    beginAtZero: true
-                }
-            }
+        cutout: '68%',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+        legend: {
+        position: 'bottom',
+        labels: {
+        color: '#736A5A',
+        font: { size: 11, family: 'IBM Plex Sans' },
+        boxWidth: 10,
+        padding: 12
         }
-    });
-</script>
+        },
+        tooltip: {
+        callbacks: {
+        label: ctx => ` Rp ${ctx.parsed.toLocaleString('id-ID')}`
+        }
+        }
+        }
+        }
+        });
+        } else {
+        document.getElementById('donutChart').parentElement.innerHTML =
+        '<div style="text-align:center; color:#736A5A; font-size:0.85rem; padding-top:80px;">No expense data</div>';
+        }
+
+        // SPLINE CHART
+        const splineLabels = @Html.Raw(splineLabels);
+        const incomeData = @Html.Raw(incomeData);
+        const expenseData = @Html.Raw(expenseData);
+
+        new Chart(document.getElementById('splineChart'), {
+        type: 'line',
+        data: {
+        labels: splineLabels,
+        datasets: [
+        {
+        label: 'Income',
+        data: incomeData,
+        borderColor: '#3A6B4B',
+        backgroundColor: 'rgba(58,107,75,0.08)',
+        tension: 0.35,
+        fill: true,
+        pointBackgroundColor: '#3A6B4B',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        borderWidth: 2
+        },
+        {
+        label: 'Expense',
+        data: expenseData,
+        borderColor: '#A13F2C',
+        backgroundColor: 'rgba(161,63,44,0.08)',
+        tension: 0.35,
+        fill: true,
+        pointBackgroundColor: '#A13F2C',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        borderWidth: 2
+        }
+        ]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+        legend: {
+        position: 'top',
+        align: 'end',
+        labels: {
+        color: '#736A5A',
+        font: { size: 11, family: 'IBM Plex Sans' },
+        boxWidth: 10,
+        padding: 16
+        }
+        },
+        tooltip: {
+        callbacks: {
+        label: ctx => ` ${ctx.dataset.label}: Rp ${ctx.parsed.y.toLocaleString('id-ID')}`
+        }
+        }
+        },
+        scales: {
+        x: {
+        grid: { color: 'rgba(38,34,27,0.06)' },
+        ticks: { color: '#736A5A', font: { size: 11, family: 'IBM Plex Mono' } }
+        },
+        y: {
+        grid: { color: 'rgba(38,34,27,0.06)' },
+        ticks: {
+        color: '#736A5A',
+        font: { size: 11, family: 'IBM Plex Mono' },
+        callback: val => 'Rp ' + val.toLocaleString('id-ID')
+        },
+        beginAtZero: true
+        }
+        }
+        }
+        });
+    </script>
 }

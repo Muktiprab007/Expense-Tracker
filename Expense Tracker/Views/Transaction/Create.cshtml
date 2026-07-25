@@ -9,26 +9,26 @@
         <h1 class="page-header-title">New Transaction</h1>
         <div class="page-header-sub">Record a new income or expense</div>
     </div>
-    <a asp-action="Index" class="btn-outline-custom">
+    <a asp-action="Index" class="btn-outline-ink">
         <i class="bi bi-arrow-left"></i> Back
     </a>
 </div>
 
 <div style="max-width: 480px;">
-    <div class="card-custom">
+    <div class="ledger-card">
         <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="alert-custom"></div>
+            <div asp-validation-summary="ModelOnly" class="alert-box"></div>
 
             <div style="margin-bottom: 20px;">
-                <label class="form-label-custom">Date</label>
-                <input asp-for="Date" type="date" class="form-control-custom"
+                <label class="field-label">Date</label>
+                <input asp-for="Date" type="date" class="field-input"
                        value="@DateTime.Now.ToString("yyyy-MM-dd")" />
                 <span asp-validation-for="Date" class="text-danger" style="font-size:0.8rem;"></span>
             </div>
 
             <div style="margin-bottom: 20px;">
-                <label class="form-label-custom">Category</label>
-                <select asp-for="CategoryId" class="form-control-custom" id="categorySelect">
+                <label class="field-label">Category</label>
+                <select asp-for="CategoryId" class="field-input" id="categorySelect">
                     <option value="">-- Choose a Category --</option>
                     @foreach (var cat in (dynamic)ViewBag.CategoryWithType)
                     {
@@ -41,31 +41,33 @@
             </div>
 
             <div style="margin-bottom: 20px;">
-                <label class="form-label-custom">Amount (Rp)</label>
+                <label class="field-label">Amount (Rp)</label>
                 <div style="position:relative;">
-                    <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.875rem;">Rp</span>
-                    <input asp-for="Amount" type="number" class="form-control-custom"
+                    <span class="mono" style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--ink-soft); font-size:0.875rem;">Rp</span>
+                    <input asp-for="Amount" type="number" class="field-input mono"
                            style="padding-left: 40px;" placeholder="0" min="0" />
                 </div>
                 <span asp-validation-for="Amount" class="text-danger" style="font-size:0.8rem;"></span>
             </div>
 
             <div style="margin-bottom: 28px;">
-                <label class="form-label-custom">Note <span style="color:var(--text-muted); text-transform:none; letter-spacing:0;">(optional)</span></label>
-                <input asp-for="Note" class="form-control-custom" placeholder="e.g. Lunch with team" maxlength="75" />
+                <label class="field-label">Note <span style="color:var(--ink-soft); text-transform:none; letter-spacing:0;">(optional)</span></label>
+                <input asp-for="Note" class="field-input" placeholder="e.g. Lunch with team" maxlength="75" />
                 <span asp-validation-for="Note" class="text-danger" style="font-size:0.8rem;"></span>
             </div>
 
             <div style="display:flex; gap:10px;">
-                <button type="submit" class="btn-accent">
+                <button type="submit" class="btn-primary-ink">
                     <i class="bi bi-check-lg"></i> Save Transaction
                 </button>
-                <a asp-action="Index" class="btn-outline-custom">Cancel</a>
+                <a asp-action="Index" class="btn-outline-ink">Cancel</a>
             </div>
         </form>
     </div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
